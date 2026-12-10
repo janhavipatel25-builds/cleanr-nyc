@@ -70,5 +70,11 @@ export function initialSelection(hours, now, offpeak) {
   return bestHour(hours, now, offpeak) ?? 0
 }
 
+/** Position of the picked hour. A pick from an earlier night is gone, so fall back to the default. */
+export function selectedIndex(hours, pickedTime, now, offpeak) {
+  const i = hours.findIndex((h) => h.time === pickedTime)
+  return i >= 0 ? i : initialSelection(hours, now, offpeak)
+}
+
 /** % of power that isn't gas (nuclear + hydro + wind + other renewables). */
 export const cleanShare = (mix) => 100 - mix.gas
