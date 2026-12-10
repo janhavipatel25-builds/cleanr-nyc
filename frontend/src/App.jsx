@@ -13,7 +13,7 @@ import Scene from './components/scene/Scene.jsx'
 import TonightView from './components/tonight/TonightView.jsx'
 import { downloadIcs } from './lib/ics.js'
 import { loadTonight } from './lib/loadTonight.js'
-import { bestHour, calmStretch, initialSelection, isStale, isTonightsCalmest, liveIndex, offpeakOf } from './lib/model.js'
+import { bestHour, calmStretch, selectedIndex, isStale, isTonightsCalmest, liveIndex, offpeakOf } from './lib/model.js'
 import { useReducedMotion } from './lib/useReducedMotion.js'
 
 const MINUTE = 60_000
@@ -46,7 +46,7 @@ export default function App() {
   const result = useTonight()
   const reduced = useReducedMotion()
   const [lens, setLens] = useState('tonight')
-  const [picked, setPicked] = useState(null)
+  const [picked, setPicked] = useState(null) // the picked hour's time, not its position
   const [sharing, setSharing] = useState(false)
   const [message, setMessage] = useState('')
   const clearMessage = useCallback(() => setMessage(''), [])
@@ -58,7 +58,8 @@ export default function App() {
   const best = useMemo(() => (doc ? bestHour(hours, now, offpeak) : null), [doc, hours, now, offpeak])
   const stretch = useMemo(() => calmStretch(hours, best, now, offpeak), [hours, best, now, offpeak])
   const tonightsCalmest = isTonightsCalmest(hours, best, offpeak)
-  const selected = doc ? Math.min(picked ?? initialSelection(hours, now, offpeak), hours.length - 1) : 0
+  const selected = doc ? selectedIndex(hours, picked, now, offpeak) : 0
+  const pick = useCallback((i) => setPicked(hours[i]?.time ?? null), [hours])
 
   // "Now" for comparisons: the Live hour if it has real data, else the latest actual hour.
   const live = doc ? liveIndex(hours, now) : -1
@@ -68,7 +69,7 @@ export default function App() {
 
   const seeGrid = () => {
     setLens('grid')
-    setPicked(best)
+    pick(best)
     document.getElementById('scene')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
   }
   const addToCalendar = () => {
@@ -83,11 +84,11 @@ export default function App() {
       <StatusNote state={state} doc={doc} now={now} />
       {doc && (
         <>
-          <Scene hours={hours} selected={selected} onSelect={setPicked} stretch={stretch} now={now} lens={lens} reduced={reduced} />
+          <Scene hours={hours} selected={selected} onSelect={pick} stretch={stretch} now={now} lens={lens} reduced={reduced} />
           <BoardCard lens={lens} hours={hours} best={best} stretch={stretch} tonightsCalmest={tonightsCalmest} selected={selected} base={base} now={now}
             onCalendar={addToCalendar} onShare={() => setSharing(true)} />
           {lens === 'tonight'
-            ? <TonightView hours={hours} best={best} stretch={stretch} selected={selected} onSelect={setPicked} now={now} base={base} tonightsCalmest={tonightsCalmest} onSeeGrid={seeGrid} />
+            ? <TonightView hours={hours} best={best} stretch={stretch} selected={selected} onSelect={pick} now={now} base={base} tonightsCalmest={tonightsCalmest} onSeeGrid={seeGrid} />
             : <GridView hours={hours} selected={selected} best={best} base={base} now={now} tonightsCalmest={tonightsCalmest} />}
         </>
       )}
