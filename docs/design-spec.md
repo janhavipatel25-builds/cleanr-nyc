@@ -22,7 +22,7 @@ This doc summarises it so we can talk about it without reading the code.
 7. **Share sheet** (modal).
 
 ### Scrubber
-- One colour block per hour (Calm / Busy / Rush colours, all the same height). Past hours dimmer.
+- One thin, smooth gradient bar. Each hour's colour (Calm / Busy / Rush) sits at the middle of its slot and blends into the next. Past hours dimmer.
 - An outline around the **calm stretch**.
 - A thumb (LED colour) with a **tag** showing the time (Doto) and the label (state colour).
 - A dashed vertical timeline from the thumb down through the scene.
