@@ -1,5 +1,5 @@
 # Builds tonight's data from NYISO and publishes the app to GitHub Pages.
-# Runs every hour, on every release to main, and on demand.
+# Asks to run four times an hour, plus on every release to main and on demand.
 # If the pipeline fails (NYISO late, or the file breaks the contract), nothing is deployed:
 # the last good site stays up and the app shows "Data delayed".
 name: Deploy
@@ -8,7 +8,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '10 * * * *' # 10 past every hour, after NYISO posts new readings
+    # Four tries an hour: GitHub delays or drops many scheduled runs.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 # Least privilege: the build job (which installs packages) can only read.
