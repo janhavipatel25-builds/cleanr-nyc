@@ -86,3 +86,4 @@ Calls made while building, each with why and what it costs if wrong. Copied from
 
 **2026-11-03** · The off-peak window (12–8 AM) is sent in `tonight.json` as `offpeak`, and is part of the contract. · One source of truth (the city config), so the app and pipeline can't drift apart. The app keeps 0–8 only as a fallback for an older file.
 **2026-11-03** · Pipeline exit code 3 = unexpected crash. · Exit 1 now only means "broke the contract", so the Actions log tells them apart.
+**2026-12-10** · The deploy schedule asks for four runs an hour (was one). · GitHub was only running the hourly job every 10–14 hours, so the data went stale. Best effort, not guaranteed.
