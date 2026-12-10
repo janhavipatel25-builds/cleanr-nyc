@@ -99,5 +99,5 @@ Frontend (run from `frontend/`):
 - Tests: `npm test` (runs on London time on purpose, to prove NYC-time handling)
 - Build: `npm run build` → `dist/`
 - Phone screenshot: `node scripts/screenshot.mjs <url> <out.png> [width] [height] [--time=ISO] [--data=json] [--click=sel]`
-- Click-through check (dev server running): `node scripts/ui-check.mjs` → must say `35/35 checks passed`
+- Click-through check (dev server running): `node scripts/ui-check.mjs` → must say `42/42 checks passed`
 - Try it on a phone (same Wi-Fi): `npm run dev -- --host`, then open the "Network" link it prints
