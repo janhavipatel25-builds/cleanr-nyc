@@ -46,19 +46,23 @@
   80 backend + 61 frontend tests pass.
 
 ## Next up
-0. Optional: a fresh `og-image.png` (the current one shows the old blocky scrubber and "Wed, Oct 14").
+0. After release: check that the data now refreshes more often (Actions tab).
 1. Checkpoint 3: Janhavi opens the live URL on her phone.
-2. Check the hourly Deploy runs in the Actions tab tonight.
+2. Dependabot update PRs are open: review and merge the safe ones.
 3. Fast follows (see "Deferred" below).
 
 ## Deferred (minor review findings, for after V1)
-- Selected hour after a refresh that switches nights.
 - **Every ~50 days:** push a commit or re-enable "Deploy" in Actions (GitHub pauses schedules after 60 quiet days).
 
 ## Open questions
 - None right now.
 
 ## Session log
+- **2026-12-10**
+  - Data was stale: GitHub ran the hourly Deploy only every 10–14 hours. Ran it by hand, then asked for 4 runs an hour (best effort).
+  - Fixed: a picked hour now stays on the same time when a new night loads. 62 frontend tests, 42/42 click-through checks.
+  - New README screenshots and link preview image with the gradient scrubber. Design spec updated.
+  - Janhavi asked Claude to run the remaining commits and push.
 - **2026-10-14**
   - Read the kickoff brief and the prototype.
   - Created the project template (docs + empty skeleton).
