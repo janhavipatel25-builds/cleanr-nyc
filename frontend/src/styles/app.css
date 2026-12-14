@@ -36,7 +36,7 @@
 .board .k { font: 500 14px var(--body); color: var(--muted); }
 .board .time { font: 900 clamp(40px, 12vw, 48px)/1 var(--dot); color: var(--led); letter-spacing: .02em; }
 .board .big { font: 800 clamp(30px, 9vw, 38px)/1 var(--display); letter-spacing: -0.02em; }
-.board .none { font: 700 20px/1.2 var(--display); }
+.board .est { font: 500 12px var(--body); color: var(--muted); }
 .board .k .tm { font: 800 15px var(--dot); color: var(--led); letter-spacing: .04em; }
 
 /* views */

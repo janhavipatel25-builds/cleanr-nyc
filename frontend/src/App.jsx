@@ -85,7 +85,7 @@ export default function App() {
       {doc && (
         <>
           <Scene hours={hours} selected={selected} onSelect={pick} stretch={stretch} now={now} lens={lens} reduced={reduced} />
-          <BoardCard lens={lens} hours={hours} best={best} stretch={stretch} tonightsCalmest={tonightsCalmest} selected={selected} base={base} now={now}
+          <BoardCard lens={lens} hours={hours} best={best} stretch={stretch} tonightsCalmest={tonightsCalmest} selected={selected} base={base} now={now} offpeak={offpeak}
             onCalendar={addToCalendar} onShare={() => setSharing(true)} />
           {lens === 'tonight'
             ? <TonightView hours={hours} best={best} stretch={stretch} selected={selected} onSelect={pick} now={now} base={base} tonightsCalmest={tonightsCalmest} onSeeGrid={seeGrid} />

@@ -38,6 +38,11 @@ export function bestHour(hours, now, offpeak) {
   return best
 }
 
+/** The calmest off-peak hour of the whole night, over or not. Used as an estimate when the data is old. */
+export function lastBestHour(hours, offpeak) {
+  return bestHour(hours, -Infinity, offpeak)
+}
+
 /** Consecutive Calm, off-peak, not-over hours around the best hour. { start, end } with end exclusive.
  *  Null when the best hour left isn't Calm itself (late in the night): no "calm stretch" to show. */
 export function calmStretch(hours, best, now, offpeak) {
