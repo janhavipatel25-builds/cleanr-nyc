@@ -69,8 +69,8 @@ try {
     // 6. share sheet: open, focus inside, Stories image, Esc, focus returns
     await page.getByRole('button', { name: 'Share', exact: true }).click()
     check('share sheet opens', await page.getByRole('dialog').isVisible())
-    check('focus moves into the sheet', await page.evaluate(() => document.activeElement?.textContent) === 'Save for Instagram Stories')
-    const [png] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save for Instagram Stories' }).click()])
+    check('focus moves into the sheet', await page.evaluate(() => document.activeElement?.textContent) === 'Save')
+    const [png] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save', exact: true }).click()])
     const size = await page.evaluate(async (u) => {
       const img = new Image(); img.src = u; await img.decode(); return `${img.naturalWidth}x${img.naturalHeight}`
     }, `data:image/png;base64,${readFileSync(await png.path()).toString('base64')}`)
