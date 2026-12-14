@@ -73,7 +73,7 @@ The background stays calm. Only the meaningful elements move.
 ### Share sheet
 - A 9:16 ticket-style card: mini skyline at the best hour · "Charged at **3 AM**" · "Tonight's calmest hour" · date.
 - *(not in V1)* Borough picker (Brooklyn, Bronx, Manhattan, Queens, Staten Island) and "Post to the wall anonymously".
-- "Save for Instagram Stories". In V1 it's the main action (1080×1920 PNG; native share sheet on phones that support it).
+- "Save". It is the main action (1080×1920 PNG; native share sheet on phones that support it).
 - Modal: focus moves in, Esc / backdrop closes, focus returns.
 
 ## Visual system

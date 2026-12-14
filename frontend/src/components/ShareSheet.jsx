@@ -1,4 +1,4 @@
-// Share sheet: a 9:16 ticket card, "Save for Instagram Stories", and share link.
+// Share sheet: a 9:16 ticket card, "Save" (a Stories-sized image), and share link.
 import { useEffect, useRef, useState } from 'react'
 import { renderStory, shareOrSave, storyFileName, storyText } from '../lib/storyImage.js'
 import { shortDate } from '../lib/time.js'
@@ -76,7 +76,7 @@ export default function ShareSheet({ hours, best, tonightsCalmest, onClose, toas
           </div>
         </div>
         <button className="btn btn-p" type="button" onClick={saveStory} disabled={busy}>
-          {busy ? 'Making your image…' : 'Save for Instagram Stories'}
+          {busy ? 'Making your image…' : 'Save'}
         </button>
         <button className="btn btn-g" type="button" onClick={shareLink}>Share link</button>
       </div>
