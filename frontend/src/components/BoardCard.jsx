@@ -1,8 +1,8 @@
 // The card under the skyline. Tonight: the answer + actions. The grid: what's powering New York.
 import { useEffect, useRef, useState } from 'react'
-import { cleanShare, statusOf } from '../lib/model.js'
+import { cleanShare, lastBestHour, statusOf } from '../lib/model.js'
 import { calmestPhrase } from '../lib/copy.js'
-import { hourLabel, rangeLabel } from '../lib/time.js'
+import { hourLabel, rangeLabel, shortDate } from '../lib/time.js'
 import PixelIcon from './PixelIcon.jsx'
 
 function InfoTip({ hours, best, stretch, tonightsCalmest }) {
@@ -47,7 +47,7 @@ function InfoTip({ hours, best, stretch, tonightsCalmest }) {
   )
 }
 
-export default function BoardCard({ lens, hours, best, stretch, tonightsCalmest, selected, base, now, onCalendar, onShare }) {
+export default function BoardCard({ lens, hours, best, stretch, tonightsCalmest, selected, base, now, offpeak, onCalendar, onShare }) {
   if (lens === 'grid') {
     const h = hours[selected]
     const isNow = statusOf(h, now) === 'live'
@@ -64,15 +64,17 @@ export default function BoardCard({ lens, hours, best, stretch, tonightsCalmest,
     )
   }
 
+  // No off-peak hour left means the data is from a night that's over. Show its calmest hour as an estimate.
+  const shown = best ?? lastBestHour(hours, offpeak)
+
   return (
     <div className="boardcard">
       <div className="board" aria-live="polite">
         <span className="ic"><PixelIcon name="car" /></span>
         <span className="txt">
-          <span className="k">Best time to charge</span>
-          {best === null
-            ? <span className="none">Off-peak is over. Check back this evening.</span>
-            : <span className="time">{hourLabel(hours[best].hourOfDay)}</span>}
+          <span className="k">Best time to charge{best === null && ', about'}</span>
+          <span className="time">{hourLabel(hours[shown].hourOfDay)}</span>
+          {best === null && <span className="est">Estimate · based on the night of {shortDate(new Date(hours[0].time))}</span>}
         </span>
         {best !== null && <InfoTip hours={hours} best={best} stretch={stretch} tonightsCalmest={tonightsCalmest} />}
       </div>
