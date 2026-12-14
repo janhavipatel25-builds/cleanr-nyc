@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
-import { bestHour, calmStretch, cleanShare, initialSelection, isStale, isTonightsCalmest, liveIndex, offpeakOf, selectedIndex, statusOf } from './model.js'
+import { bestHour, lastBestHour, calmStretch, cleanShare, initialSelection, isStale, isTonightsCalmest, liveIndex, offpeakOf, selectedIndex, statusOf } from './model.js'
 
 // Replay of 2026-10-14 at 9:35 PM: 6–9 PM actual, 10 PM onward forecast. Best hour 3 AM.
 const sample = JSON.parse(readFileSync(new URL('../../../backend/samples/tonight.sample.json', import.meta.url)))
@@ -154,4 +154,10 @@ test('a picked hour is found by its time, and dropped once a new night arrives',
   const offpeak = [0, 8]
   expect(selectedIndex(night(16), '2026-10-16T02:00:00-04:00', now, offpeak)).toBe(1)
   expect(selectedIndex(night(17), '2026-10-16T02:00:00-04:00', now, offpeak)).toBe(initialSelection(night(17), now, offpeak))
+})
+
+test('once a night is over, its calmest off-peak hour is still known (the backup estimate)', () => {
+  const hours = [[18, 100], [1, 250], [3, 200], [4, 200], [8, 90]].map(([hourOfDay, intensity]) => ({ hourOfDay, intensity }))
+  expect(lastBestHour(hours, [0, 8])).toBe(2) // 3 AM: evening and 8 AM don't count, ties go to the earlier hour
+  expect(lastBestHour([], [0, 8])).toBe(null)
 })
