@@ -46,6 +46,13 @@
   80 backend + 61 frontend tests pass.
 
 ## Next up
+**Next time (Janhavi's notes, 2026-12-14): visual refinements**
+- Refine the share card and its design.
+- Refine some visuals on the main screen, including the add-to-calendar flow.
+- Add to calendar should send the user straight to Google Calendar, not save a file.
+- Other small UI tweaks (to be listed).
+
+**Also open**
 0. After release: check that the data now refreshes more often (Actions tab).
 1. Checkpoint 3: Janhavi opens the live URL on her phone.
 2. Dependabot update PRs are open: review and merge the safe ones.
@@ -58,6 +65,10 @@
 - None right now.
 
 ## Session log
+- **2026-12-14**
+  - Old data no longer leaves the card empty: it shows an estimated time, labelled, with no calendar or share.
+  - Set up an hourly timer on cron-job.org that starts Deploy. First run succeeded. It uses a GitHub token (`cleanr-timer`, renew before it expires).
+  - Share sheet button now says "Save". All released to the live site.
 - **2026-12-10**
   - Data was stale: GitHub ran the hourly Deploy only every 10–14 hours. Ran it by hand, then asked for 4 runs an hour (best effort).
   - Fixed: a picked hour now stays on the same time when a new night loads. 62 frontend tests, 42/42 click-through checks.
